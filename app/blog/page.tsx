@@ -31,7 +31,7 @@ const posts = [
 
 export default function BlogPage() {
   return (
-    <main>
+    <main id="page-content">
       <SiteHeader active="blog" />
 
       <section className="page-hero" aria-labelledby="blog-title">

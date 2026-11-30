@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from "../components/site-shell";
 
 export default function GalleryPage() {
   return (
-    <main>
+    <main id="page-content">
       <SiteHeader active="gallery" />
 
       <section className="page-hero gallery-hero" aria-labelledby="gallery-title">

@@ -11,6 +11,11 @@ test("exports static GitHub Pages pages", async () => {
     readFile(new URL("../docs/research/bayesian-optimization-3d/index.html", import.meta.url), "utf8"),
   ]);
 
+  for (const page of [html, blogHtml, galleryHtml]) {
+    assert.match(page, /<link rel="expect" href="#page-content" blocking="render"/);
+    assert.match(page, /class="homepage-animation"[^>]*><canvas[^>]*><\/canvas><\/figure><main id="page-content">/);
+  }
+
   assert.match(html, /<title>Chuanyu Liu<\/title>/i);
   assert.match(html, /Research Interests/);
   assert.match(html, /class="bo-demo-controls"[\s\S]*>Measure next<\/button><button[^>]*aria-controls="bo-visualization">Interactive 3D<\/button>/);
