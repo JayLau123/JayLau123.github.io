@@ -1,5 +1,6 @@
 import importlib.util
 import unittest
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
@@ -33,6 +34,17 @@ class PublicationSyncTests(unittest.TestCase):
         result = sync.refresh([self.preprint, self.scholar_only])
 
         self.assertEqual(result, [{**self.preprint, **self.journal}, self.scholar_only, self.journal_only])
+        openalex.assert_called_once_with()
+        warn.assert_called_once()
+
+    @patch.object(sync, "warn")
+    @patch.object(sync, "fetch_openalex")
+    @patch.object(sync, "urlopen")
+    def test_empty_scholar_response_falls_back(self, urlopen, openalex, warn):
+        urlopen.return_value = BytesIO(b"<html><body>No publications available</body></html>")
+        openalex.return_value = [self.journal_only]
+
+        self.assertEqual(sync.refresh([self.scholar_only]), [self.scholar_only, self.journal_only])
         openalex.assert_called_once_with()
         warn.assert_called_once()
 

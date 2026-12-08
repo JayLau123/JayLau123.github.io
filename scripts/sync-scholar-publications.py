@@ -165,7 +165,7 @@ def warn(message):
 def refresh(previous):
     try:
         scholar = fetch_scholar()
-    except (URLError, TimeoutError) as error:
+    except (URLError, TimeoutError, ValueError) as error:
         if not is_provider_unavailable(error):
             raise
         warn(f"Google Scholar is unavailable ({error}). Trying OpenAlex.")

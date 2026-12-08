@@ -27,9 +27,10 @@ changes, then push to GitHub. GitHub Pages publishes from `main` branch `/docs`.
 
 ## Publications
 
-The **Sync Google Scholar publications** workflow runs daily and can also run
-from the repository's Actions tab. If Scholar is unavailable, the workflow
-checks [the verified OpenAlex author record](https://openalex.org/authors/A5122074882)
+To refresh publications, open **Actions → Sync Google Scholar publications**
+and select **Run workflow** on `main`. The workflow runs only when manually
+triggered. If Scholar is unavailable or returns an invalid publication list,
+the workflow checks [the verified OpenAlex author record](https://openalex.org/authors/A5122074882)
 for published journal papers. It keeps Scholar-only entries and records a
 warning if both providers are temporarily unavailable.
 
